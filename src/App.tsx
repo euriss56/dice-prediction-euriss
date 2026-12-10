@@ -15,8 +15,8 @@ export default function App(){
  <AnimatePresence mode="wait">
  {page==='account'?<motion.section key="account" className="verify-card account-card" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}}>
  <div className="account-icon">🎲</div><h1>Vérifiez votre <span className="accent">compte</span></h1><p className="lead">Entrez votre ID joueur 1xBet pour continuer.</p>
- <label className="account-label" htmlFor="player-id">ID JOUEUR 1XBET</label><div className="player-input"><Hash size={27}/><input id="player-id" inputMode="numeric" autoComplete="off" value={playerId} onChange={e=>setPlayerId(e.target.value.replace(/[^0-9]/g,'').slice(0,24))} placeholder="Ex : 987654321" aria-label="ID joueur (facultatif)"/></div>
- <button className="primary account-primary" disabled={!/^\\d{5,24}$/.test(playerId)} onClick={()=>setPage('verify')}>Continuer <span>→</span></button>
+ <label className="account-label" htmlFor="player-id">ID JOUEUR 1XBET</label><div className="player-input"><Hash size={27}/><input id="player-id" inputMode="numeric" autoComplete="off" value={playerId} onChange={e=>setPlayerId(e.target.value.replace(/[^0-9]/g,'').slice(0,24))} placeholder="Ex : 987654321" aria-label="ID joueur"/></div>
+ <button className="primary account-primary" disabled={!/^\d{5,24}$/.test(playerId)} onClick={()=>setPage('verify')}>Vérifier <span>→</span></button>
  <p className="privacy"><LockKeyhole size={22}/> Cet identifiant reste sur cet appareil : il n'est ni envoyé ni enregistré.</p>
  {copied&&<p className="toast">Code EURISS copié !</p>}
  </motion.section>:page==='verify'?<motion.section key="verify" className="verify-card" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}}><div className="success-icon"><Check size={34}/></div><h1>Encore une petite étape</h1><p className="lead">Confirmez les deux conditions pour accéder à la simulation.</p>
