@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import {AnimatePresence,motion} from 'framer-motion';
-import {ArrowLeft,Check,Copy,Hash,RefreshCw,ShieldCheck,LockKeyhole} from 'lucide-react';
+import {ArrowLeft,Check,Copy,Hash,LockKeyhole} from 'lucide-react';
 const PROMO='EURISS';
 const SIGNUP_URL='https://reffpa.com/L?tag=d_5604199m_97c_&site=5604199&ad=97';
 function Die({value,rolling}:{value:number;rolling:boolean}){return <motion.div className="die-shell" animate={rolling?{rotate:[0,16,-14,9,-5,0],y:[0,-9,3,-6,0]}:{rotate:0,y:0}} transition={rolling?{duration:.65,repeat:2}:{duration:.2}}><div className="die">{Array.from({length:value},(_,i)=><i key={i} className={'pip pip-'+value+'-'+i}/>)}</div></motion.div>}
