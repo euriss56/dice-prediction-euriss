@@ -3,7 +3,12 @@ import {AnimatePresence,motion} from 'framer-motion';
 import {ArrowLeft,Check,Copy,Hash,LockKeyhole} from 'lucide-react';
 const PROMO='EURISS';
 const SIGNUP_URL='https://reffpa.com/L?tag=d_5604199m_97c_&site=5604199&ad=97';
-function Die({value,rolling}:{value:number;rolling:boolean}){const face=(n:number,side:string)=><div className={'cube-face '+side}>{Array.from({length:n},(_,i)=><i key={i} className={'pip pip-'+n+'-'+i}/>)}</div>;return <div className="die-shell"><motion.div className="die-cube" animate={rolling?{rotateX:[0,180,360,540,720],rotateY:[0,180,360,540,720],rotateZ:[0,90,180,270,360]}:{rotateX:0,rotateY:0,rotateZ:0}} transition={rolling?{duration:.95,ease:"easeInOut"}:{duration:.25}}>{face(value,'face-front')}{face(7-value,'face-back')}{face(2,'face-right')}{face(5,'face-left')}{face(3,'face-top')}{face(4,'face-bottom')}</motion.div></div>}
+function Die({value,rolling}:{value:number;rolling:boolean}){
+ const reverse=value%2===0;
+ const face=(n:number,side:string)=><div className={'cube-face '+side}>{Array.from({length:n},(_,i)=><i key={i} className={'pip pip-'+n+'-'+i}/>)}</div>;
+ const spin=reverse?{rotateX:[0,-180,-420,-760,-1080],rotateY:[0,140,390,720,1080],rotateZ:[0,-35,25,-12,0]}:{rotateX:[0,180,420,760,1080],rotateY:[0,-140,-390,-720,-1080],rotateZ:[0,35,-25,12,0]};
+ return <div className="die-shell"><motion.div className="die-cube" animate={rolling?{...spin,y:[0,-15,3,-7,0],scale:[1,1.05,.98,1.02,1]}:{rotateX:0,rotateY:0,rotateZ:0,y:0,scale:1}} transition={rolling?{duration:1.25,ease:[.18,.72,.22,1]}:{duration:.3,ease:"easeOut"}}>{face(value,'face-front')}{face(7-value,'face-back')}{face(2,'face-right')}{face(5,'face-left')}{face(3,'face-top')}{face(4,'face-bottom')}</motion.div></div>
+}
 export default function App(){
  const [page,setPage]=useState<'account'|'promo'|'verify'|'game'>('account'),[playerId,setPlayerId]=useState(''),[promoOk,setPromoOk]=useState(false),[balanceOk,setBalanceOk]=useState(false),[copied,setCopied]=useState(false),[d1,setD1]=useState(3),[d2,setD2]=useState(2),[seconds,setSeconds]=useState(0),[rolling,setRolling]=useState(false),[started,setStarted]=useState(false);
  const copy=async()=>{try{await navigator.clipboard.writeText(PROMO);setCopied(true);window.setTimeout(()=>setCopied(false),1600)}catch{setCopied(false)}};
