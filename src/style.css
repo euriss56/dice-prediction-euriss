@@ -45,3 +45,5 @@
 @keyframes euriss-progress{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 @media(max-width:520px){.die-shell{width:clamp(96px,27vw,126px);height:clamp(96px,27vw,126px)}.face-front{transform:rotateY(0deg) translateZ(calc(clamp(96px,27vw,126px)/2))}.face-back{transform:rotateY(180deg) translateZ(calc(clamp(96px,27vw,126px)/2))}.face-right{transform:rotateY(90deg) translateZ(calc(clamp(96px,27vw,126px)/2))}.face-left{transform:rotateY(-90deg) translateZ(calc(clamp(96px,27vw,126px)/2))}.face-top{transform:rotateX(90deg) translateZ(calc(clamp(96px,27vw,126px)/2))}.face-bottom{transform:rotateX(-90deg) translateZ(calc(clamp(96px,27vw,126px)/2))}.gold-ring{width:clamp(132px,42vw,165px);height:clamp(132px,42vw,165px)}.game-card{overflow:hidden}}
 @media(prefers-reduced-motion:reduce){.loader-ring,.loading-track span{animation-duration:2.5s}.die-cube{will-change:auto}}
+
+.dice-equation{margin:10px auto 14px;color:#b7c0cd;font-size:14px;font-weight:700;letter-spacing:.3px;font-variant-numeric:tabular-nums}
