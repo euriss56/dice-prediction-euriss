@@ -87,7 +87,7 @@ export default function App(){
         <div className="eyebrow">DICE PREDICTION</div><h1 className="game-title">UNDER AND OVER 7 <span>·</span> <b>EURISS</b></h1>
         <div className="game-card"><div className="dice-row"><div className="gold-ring"><Die value={d1} rolling={rolling}/></div><div className="gold-ring"><Die value={d2} rolling={rolling} delay={.12}/></div></div>
           <div className="timer"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" className="track"/><circle cx="60" cy="60" r="50" className="progress" style={{strokeDashoffset:314-(seconds/5)*314}}/></svg><div className="timer-text">{seconds}<small>SECONDES</small></div></div>
-          <div className="result">Résultat : {rolling?'…':sum}</div><div className="dice-equation">{rolling?'Calcul en cours…':`Dé 1 (${d1}) + Dé 2 (${d2}) = ${sum}`}</div><div className={'outcome '+(!rolling?'visible':'')}>{!rolling?(sum<7?'MOINS DE 7':sum>7?'PLUS DE 7':'ÉGAL À 7'):'LANCEMENT…'}</div>
+          <div className="result">Résultat : {rolling?'…':sum}</div><div className={'outcome '+(!rolling?'visible':'')}>{!rolling?(sum<7?'MOINS DE 7':sum>7?'PLUS DE 7':'ÉGAL À 7'):'LANCEMENT…'}</div>
           <div className="game-promo">CODE PROMO <b>{PROMO}</b></div>
         </div>
       </motion.section>}
